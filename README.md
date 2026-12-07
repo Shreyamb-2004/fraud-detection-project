@@ -19,40 +19,19 @@ The notebook loads a CSV dataset named `AIML Dataset.csv`.
 
 The dataset contains **6,362,620 transactions** and 11 original columns:
 
-  -----------------------------------------------------------------------
-  Column                              Description
-  ----------------------------------- -----------------------------------
-  `step`                              Time step associated with the
-                                      transaction
-
-  `type`                              Transaction type
-
-  `amount`                            Transaction amount
-
-  `nameOrig`                          Identifier of the transaction
-                                      originator
-
-  `oldbalanceOrg`                     Originator's balance before the
-                                      transaction
-
-  `newbalanceOrig`                    Originator's balance after the
-                                      transaction
-
-  `nameDest`                          Identifier of the transaction
-                                      recipient
-
-  `oldbalanceDest`                    Recipient's balance before the
-                                      transaction
-
-  `newbalanceDest`                    Recipient's balance after the
-                                      transaction
-
-  `isFraud`                           Target label: 1 for fraud, 0 for
-                                      non-fraud
-
-  `isFlaggedFraud`                    Existing flag indicating a
-                                      transaction flagged as fraud
-  -----------------------------------------------------------------------
+| Column | Description |
+|---|---|
+| `step` | Time step associated with the transaction |
+| `type` | Transaction type |
+| `amount` | Transaction amount |
+| `nameOrig` | Identifier of the transaction originator |
+| `oldbalanceOrg` | Originator's balance before the transaction |
+| `newbalanceOrig` | Originator's balance after the transaction |
+| `nameDest` | Identifier of the transaction recipient |
+| `oldbalanceDest` | Recipient's balance before the transaction |
+| `newbalanceDest` | Recipient's balance after the transaction |
+| `isFraud` | Target label: 1 for fraud, 0 for non-fraud |
+| `isFlaggedFraud` | Existing flag indicating a transaction flagged as fraud |
 
 The notebook reports 8,213 fraudulent transactions (approximately
 **0.13%** of the dataset), demonstrating a substantial class imbalance.
@@ -113,22 +92,13 @@ especially PR-AUC are also considered.
 The notebook's tuned-model comparison produced the following test-set
 metrics:
 
-  -------------------------------------------------------------------------------
-  Model          Accuracy   Precision     Recall   F1-score    ROC-AUC     PR-AUC
-  ------------ ---------- ----------- ---------- ---------- ---------- ----------
-  Logistic         0.9991      0.9059     0.3791     0.5345     0.9841     0.5617
-  Regression                                                           
-
-  Decision         0.9997      0.9194     0.8190     0.8663     0.9862     0.9088
-  Tree                                                                 
-
-  Random           0.9996      0.7909     0.8965     0.8404     0.9989     0.9436
-  Forest                                                               
-
-  AdaBoost         0.9987      0.0000     0.0000     0.0000     0.9833     0.2796
-
-  XGBoost          0.9997      0.9559     0.7658     0.8504     0.9986     0.9401
-  -------------------------------------------------------------------------------
+| Model | Accuracy | Precision | Recall | F1-score | ROC-AUC | PR-AUC |
+|---|---:|---:|---:|---:|---:|---:|
+| Logistic Regression | 0.9991 | 0.9059 | 0.3791 | 0.5345 | 0.9841 | 0.5617 |
+| Decision Tree | 0.9997 | 0.9194 | 0.8190 | 0.8663 | 0.9862 | 0.9088 |
+| Random Forest | 0.9996 | 0.7909 | 0.8965 | 0.8404 | 0.9989 | 0.9436 |
+| AdaBoost | 0.9987 | 0.0000 | 0.0000 | 0.0000 | 0.9833 | 0.2796 |
+| XGBoost | 0.9997 | 0.9559 | 0.7658 | 0.8504 | 0.9986 | 0.9401 |
 
 In this reported comparison, **Random Forest has the highest PR-AUC
 (0.9436) and recall (0.8965)**, while XGBoost has the highest precision
@@ -137,9 +107,14 @@ marginally higher accuracy (0.9997; tied with XGBoost to four decimal
 places).
 
 The notebook also reports a separately fitted Random Forest pipeline
-with: - Accuracy shown as 1.00 in the classification report (rounded by
-the report). - Fraud-class precision: 0.79 - Fraud-class recall: 0.89 -
-Fraud-class F1-score: 0.84 - PR-AUC: approximately 0.942
+with:
+
+-   Accuracy shown as 1.00 in the classification report (rounded by the
+    report)
+-   Fraud-class precision: 0.79
+-   Fraud-class recall: 0.89
+-   Fraud-class F1-score: 0.84
+-   PR-AUC: approximately 0.942
 
 These values are notebook outputs, not a guarantee of performance on new
 or live transactions.
@@ -149,13 +124,13 @@ or live transactions.
 The notebook's Random Forest feature-importance output identifies the
 following leading features:
 
-  Feature              Importance
-  ------------------ ------------
-  `oldbalanceOrg`          0.3465
-  `amount`                 0.1937
-  `newbalanceOrig`         0.1909
-  `type_TRANSFER`          0.0829
-  `newbalanceDest`         0.0518
+| Feature | Importance |
+|---|---:|
+| `oldbalanceOrg` | 0.3465 |
+| `amount` | 0.1937 |
+| `newbalanceOrig` | 0.1909 |
+| `type_TRANSFER` | 0.0829 |
+| `newbalanceDest` | 0.0518 |
 
 These values represent the feature-importance scores reported by the
 fitted Random Forest model.
@@ -174,76 +149,79 @@ fitted Random Forest model.
     search
 -   **Joblib** -- saving the trained model pipeline
 
-## Getting Started
+## How to Run the Project
 
-### 1. Clone the repository
+### Prerequisites
 
-``` bash
-git clone <your-repository-url>
-cd <your-repository-folder>
+-   Python 3.10 or higher
+-   `pip`
+
+### Step 1: Open terminal in the project directory
+
+```powershell
+cd fraud-detection-project
 ```
 
-### 2. Create and activate a virtual environment (recommended)
+### Step 2: Create and activate a virtual environment (optional but recommended)
 
 Windows PowerShell:
 
-``` powershell
-python -m venv venv
-.\venv\Scripts\Activate.ps1
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ```
 
-macOS/Linux:
+Windows Command Prompt:
 
-``` bash
-python -m venv venv
-source venv/bin/activate
+```cmd
+python -m venv .venv
+.venv\Scripts\activate.bat
 ```
 
-### 3. Install the required packages
+### Step 3: Install required packages
 
-``` bash
-pip install pandas numpy matplotlib seaborn scikit-learn xgboost scipy joblib jupyter
+```powershell
+pip install -r requirements.txt
 ```
 
-### 4. Add the dataset
+### Step 4: Start the application
 
-Create a `data` folder in the project directory and place
-`AIML Dataset.csv` inside it.
-
-Update the notebook's `pd.read_csv(...)` path to match your local file
-location. For example:
-
-``` python
-df = pd.read_csv("data/AIML Dataset.csv")
+```powershell
+python run.py
 ```
 
-Avoid using a machine-specific absolute path so that the notebook can
-run on another computer.
+Or on Windows, double-click `start.bat` (or run `.\start.ps1` in
+PowerShell).
 
-### 5. Run the notebook
+Then open in your browser (if it does not open automatically):
 
-Start Jupyter Notebook:
+-   **Web App:** http://127.0.0.1:8000
+-   **API Docs:** http://127.0.0.1:8000/docs
 
-``` bash
-jupyter notebook
+To run on a different port or without auto-opening the browser:
+
+```powershell
+python run.py --port 8080 --no-browser
 ```
 
-Open the project notebook and run the cells from top to bottom. Model
-training and hyperparameter tuning may take considerable time and memory
-because the dataset contains more than six million rows.
+### Running Tests
+
+```powershell
+python -m unittest discover -s tests -v
+```
 
 ## Model Output
 
 The notebook saves the fitted Random Forest pipeline as:
 
-``` text
+```text
 fraud_random_forest.pkl
 ```
 
 The saved pipeline includes the preprocessing steps and classifier. It
 can be loaded later with Joblib:
 
-``` python
+```python
 import joblib
 
 model = joblib.load("fraud_random_forest.pkl")
@@ -252,7 +230,7 @@ model = joblib.load("fraud_random_forest.pkl")
 For predictions, provide input data with the same feature columns used
 by the pipeline:
 
-``` python
+```python
 import pandas as pd
 
 sample_transaction = pd.DataFrame([{
@@ -279,7 +257,7 @@ is a model score and should not be treated as certainty.
 
 A suggested structure for organizing the project is:
 
-``` text
+```text
 fraud-detection-project/
 │
 ├── data/
